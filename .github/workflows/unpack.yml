@@ -1,24 +1,42 @@
 name: unpack-rana-bio
 on:
-  push:
-    paths:
-      - '**ranapart*.zip'
   workflow_dispatch:
+    inputs:
+      lease:
+        description: lease
+        required: true
 permissions:
   contents: write
 jobs:
-  unpack:
+  fetch:
     runs-on: ubuntu-latest
+    env:
+      LEASE: ${{ inputs.lease }}
+      H: https://filerevision-01m8fnj92nmq4gh869jkamw92q.instinctusercontent.com
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack
+      - name: Fetch and patch
         run: |
-          mkdir -p rana-bio
-          for z in $(find . -name '*ranapart*.zip' -not -path './.git/*'); do unzip -o -q "$z" -d rana-bio; git rm -q "$z"; done
+          mkdir -p rana-bio/assets
+          curl -sf "$H/index.html?lease=$LEASE" -o rana-bio/index.html
+          curl -sf "$H/main.js?lease=$LEASE" -o rana-bio/main.js &
+          python3 - <<'PY'
+          import re,json
+          t=open('rana-bio/index.html').read()
+          c=json.loads(re.search(r'const configuration=(\{.*?\});',t,re.S).group(1))
+          open('/tmp/docs.txt','w').write('\n'.join(c['documents']))
+          t=t.replace('"host":"'+c['host']+'"','"host":new URL(".",location.href).href.replace(/\\/$/,"")')
+          t=re.sub(r'"lease":"[^"]*"','"lease":"x"',t)
+          open('rana-bio/index.html','w').write(t)
+          PY
+          cat /tmp/docs.txt | xargs -P 24 -I{} curl -sf --retry 2 "$H/{}?lease=$LEASE" -o rana-bio/{}
+          wait
+          ls rana-bio/assets | wc -l
+          du -sh rana-bio
       - name: Commit
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add rana-bio
-          git commit -m "Add rana-bio site" || true
+          git commit -m "Add rana-bio site"
           git push
