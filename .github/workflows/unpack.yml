@@ -20,6 +20,7 @@ jobs:
           mkdir -p rana-bio/assets
           curl -sf "$H/index.html?lease=$LEASE" -o rana-bio/index.html
           curl -sf "$H/main.js?lease=$LEASE" -o rana-bio/main.js &
+          curl -sf "$H/main.css?lease=$LEASE" -o rana-bio/main.css &
           python3 - <<'PY'
           import re,json
           t=open('rana-bio/index.html').read()
