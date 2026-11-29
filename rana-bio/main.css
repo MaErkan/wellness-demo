@@ -5524,7 +5524,7 @@ footer {
 }
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
 
-/* 2026-11-29: right-aligned (RTL) layout; landscape simulation with side controls */
+/* 2026-11-29: right-aligned (RTL) layout; landscape simulation with side controls, fitted to viewport height */
 .wrap { direction: rtl; }
 .cards { direction: rtl; }
 .stage { direction: ltr; }
@@ -5532,16 +5532,39 @@ footer {
 @media (min-width: 720px) and (orientation: landscape) {
   .sim > h1 + div:has(> .panel:first-child > .stage) {
     display: grid;
-    grid-template-columns: minmax(170px, 1fr) minmax(0, 2.6fr) minmax(170px, 1fr);
-    column-gap: 14px;
+    grid-template-columns: minmax(150px, 1fr) minmax(0, 2.6fr) minmax(150px, 1fr);
+    column-gap: 12px;
     align-items: start;
   }
   .sim > h1 + div:has(> .panel:first-child > .stage) > * { grid-column: 1 / -1; }
-  .sim > h1 + div:has(> .panel:first-child > .stage) > .panel:nth-child(1) { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
-  .sim > h1 + div:has(> .panel:first-child > .stage) > .panel:nth-child(2) { grid-column: 1; grid-row: 1; margin-top: 0; }
-  .sim > h1 + div:has(> .panel:first-child > .stage) > .panel:nth-child(3) { grid-column: 3; grid-row: 1; margin-top: 0; }
+  .sim > h1 + div:has(> .panel:first-child > .stage) > .panel:nth-child(1) { grid-column: 2; grid-row: 1 / span 2; margin: 0 0 10px; padding: 8px; }
+  .sim > h1 + div:has(> .panel:first-child > .stage) > .panel:nth-child(2) { grid-column: 1; grid-row: 1; margin: 0 0 10px; }
+  .sim > h1 + div:has(> .panel:first-child > .stage) > .panel:nth-child(3) { grid-column: 3; grid-row: 1; margin: 0 0 10px; max-height: calc(100vh - 120px); overflow: auto; }
   .sim > h1 + div:has(> .panel:first-child > .stage) > .panel:nth-child(n+4) { grid-row: auto; }
   .sim > h1 + div:has(> .panel:first-child > .stage) > .panel:nth-child(2) .ctrl { flex-direction: column; align-items: stretch; }
-  .sim > h1 + div:has(> .panel:first-child > .stage) .stage svg { max-height: calc(100vh - 170px); }
-  .sim h1 { margin: 4px 0; font-size: 24px; }
+  .sim > h1 + div:has(> .panel:first-child > .stage) > .panel:nth-child(2) { max-height: calc(100vh - 120px); overflow: auto; }
+  .sim > h1 + div:has(> .panel:first-child > .stage) .stage { padding: 4px; }
+  .sim > h1 + div:has(> .panel:first-child > .stage) .stage svg { max-height: calc(100vh - 140px); margin: 0 auto; }
+  .top { margin: 0; padding: 4px 0; }
+  .sim > .ctrl { gap: 6px; }
+  .sim > .ctrl .b3.sm { min-height: 32px; padding: 2px 10px; margin-bottom: 3px; font-size: 13px; }
+  .sim > div[style] { margin-top: 2px !important; }
+  .sim h1 { margin: 2px 0 4px; font-size: 18px; }
+  .sim .panel h3 { font-size: 15px; margin-bottom: 6px; }
+  .sim .say { margin: 6px 0; padding: 6px 10px; font-size: 14px; }
+}
+@media (min-width: 720px) and (orientation: landscape) and (max-height: 700px) {
+  .wrap > .top, header.top { display: none !important; }
+  .wrap { padding-top: 6px !important; }
+  .sim > .ctrl { display: inline-flex; }
+  .sim > div[style] { display: inline-block; margin-inline-start: 10px; }
+  .sim h1 { margin: 0 0 4px; font-size: 16px; }
+  .sim > h1 + div:has(> .panel:first-child > .stage) .stage svg { max-height: calc(100vh - 105px); }
+  .sim > h1 + div:has(> .panel:first-child > .stage) > .panel:nth-child(2),
+  .sim > h1 + div:has(> .panel:first-child > .stage) > .panel:nth-child(3) { max-height: calc(100vh - 85px); }
+}
+@media (min-width: 720px) and (orientation: landscape) and (max-height: 500px) {
+  .sim .panel .b3 { min-height: 34px; padding: 2px 10px; margin-bottom: 2px; font-size: 13px; }
+  .sim .panel { padding: 8px; }
+  .sim .say { font-size: 12.5px; line-height: 1.5; }
 }
